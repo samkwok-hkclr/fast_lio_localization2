@@ -281,7 +281,7 @@ private:
     // 5. odom -> base_link
     // ============================================================
     tf2::Transform g_odom_base = g_camera_init_body;
-    // adjust by body→base extrinsic
+    // adjust by body->base extrinsic
     // geometry_msgs::msg::TransformStamped tf_body_base;
     // try {
     //   tf_body_base = tf_buffer_->lookupTransform(

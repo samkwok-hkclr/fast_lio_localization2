@@ -266,7 +266,7 @@ private:
     if (!is_active()) 
       return;
 
-    // ROS→PCL conversion is slow; do it outside the lock
+    // ROS->PCL conversion is slow; do it outside the lock
     auto new_scan = std::make_shared<pcl::PointCloud<pcl::PointXYZI>>();
     pcl::fromROSMsg(*msg, *new_scan);
 
@@ -293,7 +293,7 @@ private:
         RCLCPP_WARN(get_logger(), "No odometry yet; cannot anchor initial pose.");
         return;
       }
-      // User provides map→base; convert to map→odom
+      // User provides map->base; convert to map->odom
       tf2::Transform tf_map_to_base;
       tf2::fromMsg(msg->pose.pose, tf_map_to_base);
       tf2::Transform tf_odom_to_base;
